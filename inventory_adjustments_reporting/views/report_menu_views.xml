@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <menuitem
+            id="menu_stock_opname_report"
+            name="Laporan Opname Batch"
+            action="action_open_stock_opname_report_wizard"
+            parent="stock.menu_warehouse_report"
+            sequence="100"/>
+            
+        <menuitem
+            id="menu_stock_adjustment_kek_report"
+            name="Laporan Adjustment"
+            action="action_open_stock_adjustment_report_wizard"
+            parent="stock.menu_warehouse_report"
+            sequence="101"/>
+
+    </data>
+</odoo>

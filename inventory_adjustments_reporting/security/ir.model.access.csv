@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_opname_report_wizard,stock.opname.report.wizard user,model_stock_opname_report_wizard,stock.group_stock_user,1,1,1,1
+access_stock_adjustment_report_wizard,stock.adjustment.report.wizard user,model_stock_adjustment_report_wizard,stock.group_stock_user,1,1,1,1

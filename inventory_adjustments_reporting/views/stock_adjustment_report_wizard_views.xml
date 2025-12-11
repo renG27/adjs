@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="stock_adjustment_report_wizard_form_view" model="ir.ui.view">
+            <field name="name">stock.adjustment.report.wizard.form</field>
+            <field name="model">stock.adjustment.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Laporan Adjustment KEK">
+                    <group>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                    </group>
+                    <footer>
+                        <button name="action_submit_kek" string="SUBMIT" type="object" class="oe_highlight"/>
+                        <button name="action_print_xlsx_kek" string="PINT XLSX" type="object" class="oe_highlight"/>
+                        <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_open_stock_adjustment_report_wizard" model="ir.actions.act_window">
+            <field name="name">Laporan Adjustment KEK</field>
+            <field name="res_model">stock.adjustment.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="report_adj_kek_xls" model="ir.actions.report">
+            <field name="name">Laporan Adjustment KEK XLSX</field>
+            <field name="model">stock.move.line</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">inv_adjust_reporting.adj_kek_xls</field>
+            <field name="report_file">inv_adjust_reporting.adj_kek_xls</field>
+            <field name="print_report_name">'Laporan Adjustment KEK'</field>
+            <field name="binding_model_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

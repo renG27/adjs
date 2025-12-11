@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="stock_opname_report_wizard_form_view" model="ir.ui.view">
+            <field name="name">stock.opname.report.wizard.form</field>
+            <field name="model">stock.opname.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Laporan Opname KEK"> <group>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                    </group>
+                    <footer>
+                        <button name="action_submit" string="SUBMIT" type="object" class="oe_highlight"/>
+                        <button name="action_print_xlsx" string="PRINT XLSX" type="object" class="oe_highlight"/>
+                        <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_open_stock_opname_report_wizard" model="ir.actions.act_window">
+            <field name="name">Laporan Opname Batch</field>
+            <field name="res_model">stock.opname.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+<record id="report_opname_xls" model="ir.actions.report">
+    <field name="name">Laporan Opname XLSX</field>
+    <field name="model">stock.adjustment.batch.line</field>
+    <field name="report_type">xlsx</field>
+    <field name="report_name">inv_adjust_reporting.opname_xls</field>
+            <field name="report_file">inv_adjust_reporting.opname_xls</field>
+            <field name="print_report_name">'Laporan Opname Batch - %s' % (object.batch_id.name or 'Report')</field>
+            <field name="binding_model_id" eval="False"/> 
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="stock_move_line_report_tree_view" model="ir.ui.view">
+            <field name="name">stock.move.line.report.tree</field>
+            <field name="model">stock.move.line</field>
+            <field name="arch" type="xml">
+                <tree string="Laporan Adjustment" create="false" edit="false" delete="false">
+                    <field name="date" string="Tanggal Pelaksanaan"/>
+                    <field name="product_code" string="Kode Barang"/>
+                    <field name="product_category_id" string="Kategori Barang"/>
+                    <field name="product_id" string="Nama Barang"/>
+                    <field name="product_uom_id" string="Satuan Barang"/>
+                    <field name="location_id"/>
+                    
+                    <field name="adj_theoretical_qty" string="Jumlah Barang (Sistem)"/>
+                    <field name="adj_theoretical_qty" string="Saldo Awal"/>
+                    <field name="adj_pemasukan" string="Jumlah Pemasukan"/>
+                    <field name="adj_pengeluaran" string="Jumlah Pengeluaran"/>
+                    <field name="qty_done" string="Penyesuaian"/>
+                    
+                    <field name="adj_saldo_akhir" string="Saldo Akhir"/>
+                    <field name="adj_saldo_akhir" string="Hasil Pencacahan"/>
+                    
+                    <field name="adj_keterangan" string="Keterangan"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_stock_move_line_report" model="ir.actions.act_window">
+            <field name="name">Laporan Adjustment</field>
+            <field name="res_model">stock.move.line</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="stock_move_line_report_tree_view"/>
+            </record>
+
+    </data>
+</odoo>

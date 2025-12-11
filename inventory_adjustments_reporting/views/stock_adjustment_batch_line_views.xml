@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="stock_adjustment_batch_line_report_tree_view" model="ir.ui.view">
+            <field name="name">stock.adjustment.batch.line.report.tree</field>
+            <field name="model">stock.adjustment.batch.line</field>
+            <field name="arch" type="xml">
+                <tree string="Laporan Adjustment Batch" create="false" edit="false" delete="false">
+                    <field name="batch_id" invisible="1"/>
+                    
+                    <field name="batch_date" string="Tanggal Pelaksanaan"/>
+                    <field name="product_id" string="Nama Barang"/>
+                    <field name="product_code" string="Kode Barang"/>
+                    <field name="product_category_id" string="Kategori Barang"/>
+                    <field name="product_uom_id" string="Satuan Barang"/>
+                    
+                    <field name="location_id"/>
+                    <field name="theoretical_qty"/>
+                    <field name="counted_qty" string="Jumlah Barang"/>
+                    <field name="difference" string="Selisih Qty"/>
+
+                    <field name="status" string="Keterangan"/>
+
+                    <field name="batch_reason" string="Alasan Batch"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_stock_adjustment_batch_line_report" model="ir.actions.act_window">
+            <field name="name">Laporan Adjustment Batch</field>
+            <field name="res_model">stock.adjustment.batch.line</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="stock_adjustment_batch_line_report_tree_view"/>
+            </record>
+
+    </data>
+</odoo>
